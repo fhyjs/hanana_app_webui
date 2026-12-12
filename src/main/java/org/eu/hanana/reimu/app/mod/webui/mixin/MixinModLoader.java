@@ -17,15 +17,5 @@ import java.util.List;
 
 @Mixin(ModLoader.class)
 public class MixinModLoader {
-    @Shadow @Final public List<Mod> mods;
 
-    //@Inject(method = {"<init>"},at = @At(value = "INVOKE", target = "Lorg/eu/hanana/reimu/hnnapp/asm/AsmManager;<init>()V"),remap = false)
-    public void onSetModList(CallbackInfo ci){
-        var webui = new Mod();
-        webui.INSTANCE=new ModMain();
-        webui.id= ModFabric.MOD_ID_Legacy;
-        webui.name= ModFabric.MOD_ID;
-        webui.clazz= ModMain.class;
-        this.mods.add(webui);
-    }
 }
